@@ -1,0 +1,22 @@
+<h1>MINI TIKTOK</h1>
+<a href="/videos/novo">Novo Vídeo</a>
+<a href="/usuarios">Usuários</a>
+<hr>
+<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+    {{#each videos}}
+    <div style="border: 1px solid #ccc; padding: 15px; border-radius: 8px; width: 250px;">
+        <h3>{{this.titulo}}</h3>
+        <p>Autor: {{this.autor}}</p>
+        <p><a href="{{this.url}}" target="_blank">Ver vídeo</a></p>
+        <p>Curtidas: {{this.curtidas}}</p>
+        <div style="margin-top: 10px; display: flex; gap: 5px;">
+            <a href="/videos/editar/{{this.id}}"><button>Editar</button></a>
+            <form action="/videos/deletar/{{this.id}}" method="POST" style="display:inline;">
+                <button type="submit" style="background-color: red; color: white;">Excluir</button>
+            </form>
+        </div>
+    </div>
+    {{else}}
+    <p>Nenhum vídeo cadastrado.</p>
+    {{/each}}
+</div>

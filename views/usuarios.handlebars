@@ -1,0 +1,13 @@
+<h1>Lista de Usuários</h1>
+<a href="/usuarios/novo">Cadastrar Novo Usuário</a>
+<hr>
+<ul>
+    {{#each usuarios}}
+        <li>
+            {{this.nome}} ({{this.email}}) - {{this.idade}} anos
+            <form action="/usuarios/deletar/{{this.id}}" method="POST" style="display:inline;">
+                <button type="submit">Excluir</button>
+            </form>
+        </li>
+    {{/each}}
+</ul>
